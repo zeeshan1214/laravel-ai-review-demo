@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PostToolUse hook (Edit|MultiEdit|Write): format the PHP file the agent just edited with the
+# PostToolUse hook (Edit|Write): format the PHP file the agent just edited with the
 # project's own PHP_CodeSniffer rules (phpcs.xml, PSR-12), then report anything left unfixed.
 #
 # Exit 0  = clean (or not a PHP file): nothing shown to the agent.

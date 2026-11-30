@@ -41,6 +41,9 @@ It's safe only if the query passes through one of these:
 no access to page X sees its name/content", or "User A sees User B's draft".
 
 ### B. Missing authorization on actions (CRITICAL)
+This section covers actions that **create, change or delete** data. For a read-only endpoint, the
+visibility layer *is* the authorization: report a bypass once, under A, not again here.
+
 - A new route or controller method that creates, changes or deletes data without
   `$this->checkPermission(...)` or `$this->checkOwnablePermission(Permission::…, $entity)`.
 - A new web route placed outside the `Route::middleware('auth')` group without a reason.
@@ -56,6 +59,9 @@ no access to page X sees its name/content", or "User A sees User B's draft".
 ### D. Query performance (MEDIUM)
 - **N+1:** a relation (`updatedBy`, `createdBy`, `ownedBy`, `book`, `chapter`, `tags` …) used inside a
   `foreach` or Blade `@foreach` without `->with([...])` on the query. Count it: 1 query plus N per row.
+- **Hidden N+1 in URLs:** `$page->getUrl()` (and chapter URLs) read `$this->book->slug` unless the query
+  selected `book_slug`. `visibleForList()` selects it; a bare `Page::where(...)` doesn't, so every link in a
+  loop loads its book.
 - Unbounded lists: `->get()` on user content with no limit or pagination.
 - Fetching everything and then filtering in PHP.
 
