@@ -4,7 +4,7 @@ AI coding tools now write code faster than teams can review it. Agents also igno
 and repeat mistakes the team already fixed. This repo shows the fix on a real Laravel codebase that I didn't
 write: **[BookStack](https://github.com/BookStackApp/BookStack)** (Laravel 13, 19k ★, 157 test files).
 
-Everything added on top of BookStack is in six small commits:
+Everything added on top of BookStack is in a few small commits after the `import` tag:
 
 ```bash
 git diff import..main --stat

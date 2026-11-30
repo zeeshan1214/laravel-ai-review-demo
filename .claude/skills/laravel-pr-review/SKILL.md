@@ -104,7 +104,13 @@ For each finding:
 Severity: **CRITICAL** (data leak, missing authorization, data loss) · **HIGH** (broken behaviour,
 unvalidated input, missing tests) · **MEDIUM** (performance) · **LOW** (text, style that matters).
 
-End with one summary line: the count per severity and a verdict:
+End with exactly one summary line in this form, and nothing after it except an optional "Checked and
+clean" list:
+
+```
+Summary: 1 CRITICAL · 2 HIGH · 1 MEDIUM · 0 LOW. Verdict: **Block merge**
+```
+
 - **Block merge** if there is any CRITICAL or HIGH finding.
 - **OK to merge after fixes**, or **OK to merge**, otherwise.
 
