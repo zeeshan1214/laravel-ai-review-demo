@@ -80,6 +80,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/books/{bookSlug}/sort', [SortingControllers\BookSortController::class, 'show']);
     Route::put('/books/{bookSlug}/sort', [SortingControllers\BookSortController::class, 'update']);
     Route::get('/books/{slug}/references', [ReferenceController::class, 'book']);
+    Route::get('/books/{slug}/recent-changes', [EntityControllers\BookRecentChangesController::class, 'show']);
     Route::get('/books/{bookSlug}/export/html', [ExportControllers\BookExportController::class, 'html']);
     Route::get('/books/{bookSlug}/export/pdf', [ExportControllers\BookExportController::class, 'pdf']);
     Route::get('/books/{bookSlug}/export/markdown', [ExportControllers\BookExportController::class, 'markdown']);

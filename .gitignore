@@ -1,11 +1,9 @@
 /vendor
 /node_modules
-/.vscode
 /composer
 /composer.phar
 /coverage
 Homestead.yaml
-.env
 .idea
 npm-debug.log
 yarn-error.log
@@ -34,3 +32,4 @@ phpstan.neon
 esbuild-meta.json
 .phpactor.json
 /*.zip
+config.bat
