@@ -1,0 +1,69 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: PHP lint (phpcs)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: phpcs
+      - run: composer lint
+
+  phpunit:
+    name: PHPUnit (MySQL 8)
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: bookstack-test
+          MYSQL_USER: bookstack-test
+          MYSQL_PASSWORD: bookstack-test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -uroot -proot"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      TEST_DATABASE_URL: 'mysql://bookstack-test:bookstack-test@127.0.0.1:3306/bookstack-test'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: gd, mbstring, curl, xml, dom, mysql, ldap, gmp, zip
+          coverage: none
+
+      - name: Cache composer packages
+        uses: actions/cache@v6
+        with:
+          path: ~/.composer/cache/files
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+
+      - run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Migrate and seed the test database
+        run: |
+          php artisan migrate --force -n --database=mysql_testing
+          php artisan db:seed --force -n --class=DummyContentSeeder --database=mysql_testing
+
+      - run: ./vendor/bin/phpunit --no-progress
